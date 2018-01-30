@@ -1,0 +1,39 @@
+#+TITLE:     Metodo de Muller
+#+AUTHOR:    Wilson S. Tubin
+#+EMAIL:     soyw@protonmail.com
+
+Para encontrar la solución ~f(x)=0~ se necesita tres aproximaciones
+iniciales ~p_0~, ~p_1~, ~p_2~
+
+1) ENTRADA
+    - aproximaciones iniciales a la raíz ~p_0~, ~p_1~, ~p_2~
+    - exponente ~expo~ de la tolerancia. Por ejemplo en la tolerancia
+      ~1*10^(-3)~ ~expo~ vale ~3~
+    - maximo número de iteraciones ~N~
+2) SALIDA
+    - matriz con valores varios para cada iteración, conteniendo
+      los valores aproximados de la solución en la columna ~p~
+3) EJEMPLO
+   Encontrar la raíz real positiva de la función
+   f(x):=x^3-2*x^3-12*x^2+16*x-40 por el método de Muller con una
+   tolerancia de 0.00001. Las aproximaciones iniciales son ~p_0=4~,
+   ~p_1=4.5~, ~p_2=5~
+
+    solución: ingrese esto en /Maxima/ para utilizar la función /muller/. 
+	
+	#+BEGIN_EXAMPLE
+	(%i1) f(x):=x^4-2*x^3-12*x^2+16*x-40;
+                            3      3           2
+        (%o1)      f(x) := x  - 2 x  + (- 12) x  + 16 x - 40
+
+        (%i2) muller(4, 4.5, 5, 5, 20);
+	#+END_EXAMPLE
+
+    haciendo esto devuelve una tabla con quince columnas conteniendo
+    diferentes valores, incluidos con fines didácticos. Observando el
+    ultimo valor de la columna ~p~ se obtiene la aproximación del
+    cero: para este ejemplo es ~4.3811134~.
+
+    La función /muller/ se encuentra en el paquete
+   [[https://github.com/wilsoneliseo/maxima/blob/master/muller.mac][muller.mac]]. Recuerde cargar con ~load~ antes de utilizar.
+
