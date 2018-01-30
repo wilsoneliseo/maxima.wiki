@@ -44,15 +44,15 @@ El que utilizaremos sera ~file_search_maxima~ y /añadiremos/ una
 carpeta (por ejemplo /mi_carpeta/) a este variable.
 
 ** Carpetas de busqueda
-Debemos conocer en donde Maxima realiza búsquedas al iniciar.
+Debemos conocer en donde Maxima realiza búsquedas al arrancar.
 
-Podremos visualizar, haciendo:
+Podremos visualizar, esto haciendo:
 #+BEGIN_EXAMPLE
 file_search_maxima;
 #+END_EXAMPLE
 
 Esto mostrará un listado de carpetas de busqueda. En alguna de estas,
-la que escojamos, pondremos ~maxima-init.mac~.
+la que escojamos, pondremos el archivo ~maxima-init.mac~.
 
 ** Archivo ~maxima-init.mac~
 Este archivo es *cargado automáticamente* por Maxima cuando se
