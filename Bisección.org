@@ -1,4 +1,4 @@
-* Método de biseccion.
+* Método de bisección.
 Busca la solucion de ~f(x)=0~ donde ~f~ es continua en el intervalo
 ~[a,b]~ y donde ~f(a)~ y ~f(b)~ tienen signos opuestos
 
