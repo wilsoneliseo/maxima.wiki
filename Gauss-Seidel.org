@@ -1,0 +1,55 @@
+#+TITLE:     Método de Gauss-Seidel
+#+AUTHOR:    Wilson S. Tubin
+#+EMAIL:     soyw@protonmail.com
+
+El método de /Gauss-Seidel/ es muy semejante al método de
+/Jacobi/. Mientras que en el de Jacobi se utiliza el valor de las
+incógnitas para determinar una nueva aproximación, EN EL DE
+GAUSS-SEIDEL SE VA UTILIZANDO LOS VALORES DE LAS INCÓGNITAS RECIÉN
+CALCULADOS EN LA MISMA ITERACIÓN, y no en la siguiente.
+
+1) ENTRADA
+    - A=matriz de coeficientes
+    - b=matriz columna de los valores del otro miembro de cada ecuacion.    
+    - x_0=aproximación al vector solución como punto de partida de 
+      las iteraciones. Debe ser una matriz de 1xn.
+    - expo=exponente la tolerancia. Por ejemplo en la tolerancia
+      ~1*10^(-3)~ ~expo~ vale ~3~
+    - máximo número de iteraciones ~N~
+2) SALIDA
+    - matriz con valores varios para cada iteración, conteniendo
+      los valores aproximados de las soluciónes.
+3) EJEMPLO
+    Resolver el siguiente sistema de ecuación por el método Gauss-Seidel
+    utilizando un Tol< 0.001 y x_0=[0, 0, 0]
+	#+BEGIN_EXAMPLE
+          0.1x_1  -    7x_2  - 0.3x_3  = -19.30
+            3x_1  -  0.1x_2  - 0.2x_3  = 7.85
+          0.3x_1  -  0.2x_2  -  10x_3  = 71.40
+	#+END_EXAMPLE
+
+solución: haga esto en /Maxima/. Lo siguiente es la muestra de una
+        sesión en /Maxima/ utilizando la función /gseidel/.
+	
+	#+BEGIN_EXAMPLE
+	(%i1) A:matrix([3,-0.1,-0.2],[0.1,7,-0.3],[0.3,-0.2,-10]);
+              b:matrix([7.85],[-19.30],[71.4]);
+              x_0:matrix([0,0,0]);
+                             [  3   - 0.1  - 0.2 ]
+                             [                   ]
+                             [ 0.1    7    - 0.3 ]
+                             [                   ]
+                             [ 0.3  - 0.2  - 10  ]
+                                  [  7.85  ]
+                                  [        ]
+                                  [ - 19.3 ]
+                                  [        ]
+                                  [  71.4  ]
+                                  [        ]
+                                  [  71.4  ]
+                                  [ 0  0  0 ]
+        (%i2) gseidel(A,b,x_0,3,20);
+	#+END_EXAMPLE
+
+    La función /gseidel/ se encuentra en el paquete
+    [[https://github.com/wilsoneliseo/maxima/blob/master/gseidel.mac][gseidel.mac]]. Recuerde cargar con ~load~ antes de utilizar.
