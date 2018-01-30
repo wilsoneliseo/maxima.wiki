@@ -55,7 +55,7 @@ Ahora solo falta colocar en /mi_carpeta/, los archivos ~.mac~ que
 querámos y luego fácilmente cargar con ~load~.
 
 
-*** Ejemplo de contenido de ~maxima-init.mac en computadora linux
+*** Ejemplo de contenido de ~maxima-init.mac~ en computadora linux
 
 La instrucción en cuestion es:
 
@@ -71,7 +71,7 @@ Ahora bien este ~maxima-init.mac~ puede ser colocado en
 ~/home/wegt/.maxima~ que es una /carpeta de busqueda/ encontrada
 previamente como se ha indicado arriba.
 
-*** Ejemplo de contenido de ~maxima-init.mac en dispositivo android
+*** Ejemplo de contenido de ~maxima-init.mac~ en dispositivo android
 
 La instrucción es la misma, la unica razón por la que se muestra como
 una seccion aparte es ilustrar la de ruta de una computadora linux y
