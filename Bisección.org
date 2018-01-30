@@ -1,7 +1,6 @@
 #+TITLE:     Método de bisección.
 #+AUTHOR:    Wilson S. Tubin
 #+EMAIL:     soyw@protonmail.com
-* Método de bisección.
 Busca la solución de ~f(x)=0~ dónde ~f~ es continua en el intervalo
 ~[a,b]~ y donde ~f(a)~ y ~f(b)~ tienen signos opuestos
 
