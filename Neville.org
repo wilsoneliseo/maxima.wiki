@@ -1,0 +1,54 @@
+#+TITLE:     Interpolación por método de Neville
+#+AUTHOR:    Wilson S. Tubin
+#+EMAIL:     soyw@protonmail.com
+
+Para evaluar el polinomio ~P~ en los ~n + 1~ números distintos
+~x_0~ ,..., ~x_n~ con número ~x~ de la función ~f~:
+
+
+1) ENTRADA
+    - valor ~x~ donde ~f(x)~ es el valor a aproximar
+    - matrix de ~2xn~ o de ~nx2~. Para el primer caso la primera fila
+      corresponden a los números ~x_0~, ~x_1~ ,..., ~x_n~ y la segunda fila
+      los valores de la evaluacion de los ~x~ en la función ~f~. Para el
+      segundo caso son n filas de pares de valores en donde 
+      ~[x_0, f(x_0)]~, ~[x_1,f(x_1)]~ ,..., ~[x_n,f(x_n)]~
+
+2) SALIDA
+    - matriz con valores varios para cada iteración, donde el valor de
+      la ultima columna es el resultado de la interpolación o
+      extrapolación buscada.
+3) EJEMPLO
+    Aplique el Método de Neville para aproximar ~f(7)~ utilizando los datos
+                            | x | f(x) |
+                            |---+------|
+                            | 3 |    8 |
+                            | 5 |   16 |
+                            | 6 |   23 |
+                            | 9 |   56 |
+
+    solución: haga esto en /Maxima/. Lo siguiente es la muestra de una
+        sesión en /Maxima/ utilizando la función /neville/.
+	
+	#+BEGIN_EXAMPLE
+	(%i1) a:matrix([3,5,6,9],[8,16,23,56]);
+                     [ 3  5   6   9  ]
+        (%o1)        [               ]
+                     [ 8  16  23  56 ]
+        (%i2) neville(7,a);
+                 [ X  Y   Columna 1  Columna 2  Columna 3 ]
+                 [                                        ]
+                 [ 3  8       0          0          0     ]
+                 [                                        ]
+        (%o2)    [ 5  16     24          0          0     ]
+                 [                                        ]
+                 [ 6  23     30         32          0     ]
+                 [                                        ]
+                 [ 9  56     34         32         32     ]
+	#+END_EXAMPLE
+
+    por lo tanto la interpolación, de ~f(7)~, es la ultima columna que
+    es ~32~.
+
+    La función /neville/ se encuentra en el paquete
+   [[https://github.com/wilsoneliseo/maxima/blob/master/neville.mac][neville.mac]]. Recuerde cargar con ~load~ antes de utilizar.
