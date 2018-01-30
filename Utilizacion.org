@@ -30,18 +30,18 @@ El que utilizaremos sera ~file_search_maxima~ y /añadiremos/ una
 carpeta (por ejemplo /mi_carpeta/) a este variable.
 
 ** Carpetas de busqueda
-Debemos conocer en donde Maxima busca, al iniciar.
+Debemos conocer en donde Maxima realiza búsquedas al iniciar.
 
-Se puede hacer colocando en Maxima:
+Podremos visualizar, haciendo:
 #+BEGIN_EXAMPLE
 file_search_maxima;
 #+END_EXAMPLE
 
-Esto mostrar varias carpetas de busqueda. Escojemos alguna para
-colocar en éste el archivo ~maxima-init.mac~
+Esto mostrará un listado de carpetas de busqueda. En alguna de estas,
+la que escojamos, pondremos ~maxima-init.mac~.
 
 ** Archivo ~maxima-init.mac~
-Este archivo es *cargado automaticamente* por Maxima cuando se
+Este archivo es *cargado automáticamente* por Maxima cuando se
 encuentra en alguna carpeta de busqueda.
 
 Colocaremos dentro de ~maxima-init.mac~ la instrucción para añadir una
@@ -51,7 +51,7 @@ carpeta de nuestra eleccion (/mi_carpeta/) a la variable
 De esta forma /mi_carpeta/ estará añadida a la variable
 ~file_search_maxima~.
 
-Ahora solo falta colocar en /mi_carpeta/, los archivos ~.mac~ que
+Quedaría colocar en /mi_carpeta/, los archivos ~.mac~ que
 querámos y luego fácilmente cargar con ~load~.
 
 
@@ -69,7 +69,7 @@ añadir a la variable) se encuentra en los "Documents" del usuario
 
 Ahora bien este ~maxima-init.mac~ puede ser colocado en
 ~/home/wegt/.maxima~ que es una /carpeta de busqueda/ encontrada
-previamente como se ha indicado arriba.
+previamente (como se ha indicado arriba).
 
 *** Ejemplo de contenido de ~maxima-init.mac~ en dispositivo android
 
@@ -87,7 +87,7 @@ identificada por el numero 3067-F15A.
 
 Ahora bien este ~maxima-init.mac~ pude ser colocado en
 ~/sdcard/Download~ que es una /carpeta de busqueda/ encontrada
-previamente como se ha indicado arriba.
+previamente (como se ha indicado arriba).
 
 ** Usando el código
 Solo queda utilizar el código. Por ejemplo si queremos generar tablas
