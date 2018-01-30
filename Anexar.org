@@ -1,32 +1,11 @@
-* Utilizacion de paquetes
-** La funcion ~load~
-La funcion ~load~ carga código Maxima contenido en un archivo con la
-extension ~.mac~ (paquetes). Por ejemplo, supongamos que tenemos un
-archivo con código Maxima llamada /funcion.mac/ ubicada en el
-escritorio en una computadora GNU/Linux. Ejecute para cargar:
+#+TITLE: Anexar carpeta a Maxima
 
-#+BEGIN_EXAMPLE
-load("/home/wegt/Desktop/funcion.mac");
-#+END_EXAMPLE
+A continuación se describe como indicar a Maxima la ubicación de
+código fuente para que la función ~load~ pueda ser utilizada sin
+indicar la ruta absoluta del archivo fuente.
 
-Luego ya tendriamos, las funciones o instrucciones, a nuestra
-disposición, y utilizarlos en Maxima, para el propósito que fueron
-programados.
 
-Asi de fácil se cargar archivos ~.mac~. Observe que tiene que escribir
-la ruta completa del archivo.
-
-Las secciones posteriores de este documento indican la forma de anexar
-una carpeta para que sea reconocido por Maxima al iniciar. Esto
-permite escribir la instruccion anterior de una forma mas cómoda:
-
-#+BEGIN_EXAMPLE
-load(funcion);
-#+END_EXAMPLE
-
-Sin añadir la ruta completa.
-
-** La variable ~file_search_maxima~
+* La variable ~file_search_maxima~
 En Maxima existen variables que especifican listas de carpetas, en las
 que, fuciones como ~load~, ~demo~ y algunas otras, buscan archivos
 ~.mac~.
@@ -43,8 +22,8 @@ variable. Ejemplos de estas variable son:
 El que utilizaremos sera ~file_search_maxima~ y /añadiremos/ una
 carpeta (por ejemplo /mi_carpeta/) a este variable.
 
-** Carpetas de busqueda
-Debemos conocer en donde Maxima realiza búsquedas al arrancar.
+* Carpetas de busqueda
+Debemos conocer en donde Maxima realiza búsquedas al iniciar.
 
 Podremos visualizar, esto haciendo:
 #+BEGIN_EXAMPLE
@@ -52,9 +31,9 @@ file_search_maxima;
 #+END_EXAMPLE
 
 Esto mostrará un listado de carpetas de busqueda. En alguna de estas,
-la que escojamos, pondremos el archivo ~maxima-init.mac~.
+la que escojamos, pondremos ~maxima-init.mac~.
 
-** Archivo ~maxima-init.mac~
+* Archivo ~maxima-init.mac~
 Este archivo es *cargado automáticamente* por Maxima cuando se
 encuentra en alguna carpeta de busqueda.
 
@@ -65,11 +44,11 @@ carpeta de nuestra eleccion (/mi_carpeta/) a la variable
 De esta forma /mi_carpeta/ estará añadida a la variable
 ~file_search_maxima~.
 
-Quedaría colocar en /mi_carpeta/, los archivos ~.mac~ que
-querámos y luego fácilmente cargar con ~load~.
+Quedaría colocar en /mi_carpeta/, los archivos ~.mac~ que querámos y
+luego fácilmente cargar con ~load~.
 
 
-*** Ejemplo de contenido de ~maxima-init.mac~ en computadora GNU/Linux
+** Ejemplo de contenido de ~maxima-init.mac~ en computadora GNU/Linux
 
 La instrucción en cuestion es:
 
@@ -85,11 +64,11 @@ Ahora bien este ~maxima-init.mac~ puede ser colocado en
 ~/home/wegt/.maxima~ que es una /carpeta de busqueda/ encontrada
 previamente (como se ha indicado arriba).
 
-*** Ejemplo de contenido de ~maxima-init.mac~ en dispositivo android
+** Ejemplo de contenido de ~maxima-init.mac~ en dispositivo android
 
 La instrucción es la misma, la unica razón por la que se muestra como
-una seccion aparte es ilustrar la de ruta de una computadora GNU/Linux y
-un dispositivo android.
+una seccion aparte es ilustrar la de ruta de una computadora GNU/Linux
+y un dispositivo android.
 
 #+BEGIN_EXAMPLE
 file_search_maxima:append(file_search_maxima,["/storage/3067-F15A/mi_carpeta/###.mac"])$
@@ -103,7 +82,7 @@ Ahora bien este ~maxima-init.mac~ pude ser colocado en
 ~/sdcard/Download~ que es una /carpeta de busqueda/ encontrada
 previamente (como se ha indicado arriba).
 
-** Usando el código
+* Usando el código
 Solo queda utilizar el código. Por ejemplo si queremos generar tablas
 de verdad de una funcion booleana (maximo de tres variables)
 necesitamos el código de ~boole.mac~
