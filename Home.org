@@ -44,7 +44,7 @@ Este para mostrar la tabla de verdad de una expresion booleana.
 - boole.mac
 
 Este para redondear numeros decimales.
-redondear.mac
+- redondear.mac
 
 Este unicamente para cargar las funciones matemáticas.
 - wilmax.mac
