@@ -1,16 +1,30 @@
-* Como utilizar la funciones de este repositorio en Maxima
+* Utilizacion de paquetes
 ** La funcion ~load~
 La funcion ~load~ carga código Maxima contenido en un archivo con la
-extension ~.mac~. Por ejemplo, supongamos que tenemos un archivo con
-código Maxima llamada /funcion.mac/. Ejecute para cargar:
+extension ~.mac~ (paquetes). Por ejemplo, supongamos que tenemos un
+archivo con código Maxima llamada /funcion.mac/ ubicada en el
+escritorio en una computadora GNU/Linux. Ejecute para cargar:
+
+#+BEGIN_EXAMPLE
+load("/home/wegt/Desktop/funcion.mac");
+#+END_EXAMPLE
+
+Luego ya tendriamos, las funciones o instrucciones, a nuestra
+disposición, y utilizarlos en Maxima, para el propósito que fueron
+programados.
+
+Asi de fácil se cargar archivos ~.mac~. Observe que tiene que escribir
+la ruta completa del archivo.
+
+Las secciones posteriores de este documento indican la forma de anexar
+una carpeta para que sea reconocido por Maxima al iniciar. Esto
+permite escribir la instruccion anterior de una forma mas cómoda:
 
 #+BEGIN_EXAMPLE
 load(funcion);
 #+END_EXAMPLE
 
-Luego ya tendriamos, las funciones o instrucciones, a nuestra
-disposición para utilizarlos en Maxima para el propósito que fueron
-programados.
+Sin añadir la ruta completa.
 
 ** La variable ~file_search_maxima~
 En Maxima existen variables que especifican listas de carpetas, en las
@@ -55,7 +69,7 @@ Quedaría colocar en /mi_carpeta/, los archivos ~.mac~ que
 querámos y luego fácilmente cargar con ~load~.
 
 
-*** Ejemplo de contenido de ~maxima-init.mac~ en computadora linux
+*** Ejemplo de contenido de ~maxima-init.mac~ en computadora GNU/Linux
 
 La instrucción en cuestion es:
 
@@ -74,7 +88,7 @@ previamente (como se ha indicado arriba).
 *** Ejemplo de contenido de ~maxima-init.mac~ en dispositivo android
 
 La instrucción es la misma, la unica razón por la que se muestra como
-una seccion aparte es ilustrar la de ruta de una computadora linux y
+una seccion aparte es ilustrar la de ruta de una computadora GNU/Linux y
 un dispositivo android.
 
 #+BEGIN_EXAMPLE
