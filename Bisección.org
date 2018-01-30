@@ -1,8 +1,8 @@
-#+TITLE:     Método de biseccion.
+#+TITLE:     Método de bisección.
 #+AUTHOR:    Wilson S. Tubin
 #+EMAIL:     soyw@protonmail.com
-* Método de biseccion.
-Busca la solucion de ~f(x)=0~ donde ~f~ es continua en el intervalo
+* Método de bisección.
+Busca la solución de ~f(x)=0~ dónde ~f~ es continua en el intervalo
 ~[a,b]~ y donde ~f(a)~ y ~f(b)~ tienen signos opuestos
 
 1) ENTRADA
@@ -11,13 +11,13 @@ Busca la solucion de ~f(x)=0~ donde ~f~ es continua en el intervalo
       ~1*10^(-3)~ ~expo~ vale ~3~
     - numero de iteraciones ~N~
 2) SALIDA
-    - matriz con valores varios para cada iteracion, conteniendo
-      los valores aproximados de la solucion ~p~.
+    - matriz con valores varios para cada iteración, conteniendo
+      los valores aproximados de la solución ~p~.
 3) EJEMPLO: Se quiere encontrar la raiz de ~f(x)=x^3+4*x^2-10~ en el
     intervalo ~[1, 1.5]~ con una tolerancia menor de ~1*10^(-2)~
 
-    Solucion: haga esto en /maxima/. Lo siguiente es la muestra de una
-        sesion en /maxima/ utilizando la funcion /biseccion/.
+    Solución: haga esto en /Maxima/. Lo siguiente es la muestra de una
+        sesión en /Maxima/ utilizando la funcion /biseccion/.
 
 	#+BEGIN_EXAMPLE
 	(%i1) f(x):=x^3+4*x^2-10; biseccion(1, 1.5, 2, 20);
