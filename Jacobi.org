@@ -1,0 +1,58 @@
+#+TITLE:     Método de Jacobi
+#+AUTHOR:    Wilson S. Tubin
+#+EMAIL:     soyw@protonmail.com
+
+El método Jacobi es el método iterativo para resolver sistemas de
+ecuaciones lineales más simple y se aplica sólo a sistemas cuadrados,
+es decir a sistemas con tantas incógnitas como ecuaciones.
+
+
+1) ENTRADA
+    - A=matriz de coeficientes
+    - b=matriz columna de los valores del otro miembro de cada ecuacion.
+    - x_0=aproximación al vector solución como punto de partida de 
+      las iteraciones. Debe ser tipo una matriz de 1xn
+    - expo=exponente la tolerancia. Por ejemplo en la tolerancia
+      ~1*10^(-3)~ ~expo~ vale ~3~
+    - máximo número de iteraciones ~N~
+2) SALIDA
+    - matriz con valores varios para cada iteración, conteniendo
+      los valores aproximados de las soluciónes.
+3) EJEMPLO
+    Resolver el siguiente sistema de ecuación por el Método Jacobi
+    utilizando una Tol≤ 0.001 y x_0=[0,0,0,0]
+
+	#+BEGIN_EXAMPLE
+          -x_1 -  x_2 + 5x_3  +  x_4 =  0
+          4x_1 +  x_2 -  x_3  +  x_4 = -2
+           x_1 -  x_2 +  x_3  + 3x_4 =  1
+           x_1 + 4x_2 -  x_3  -  x_4 = -1
+	#+END_EXAMPLE
+
+solución: haga esto en /Maxima/. Lo siguiente es la muestra de una
+        sesión en /Maxima/ utilizando la función /jacobi/.
+	
+	#+BEGIN_EXAMPLE
+	(%i1) A:matrix([4,1,-1,1],[1,4,-1,-1],[-1,-1,5,1],[1,-1,1,3]);
+              b:matrix([-2],[-1],[0],[1]);
+              x_0:matrix([0,0,0,0]);
+                            [  4    1   - 1   1  ]
+                            [                    ]
+                            [  1    4   - 1  - 1 ]
+                            [                    ]
+                            [ - 1  - 1   5    1  ]
+                            [                    ]
+                            [  1   - 1   1    3  ]
+                                    [ - 2 ]
+                                    [     ]
+                                    [ - 1 ]
+                                    [     ]
+                                    [  0  ]
+                                    [     ]
+                                    [  1  ]
+                                [ 0  0  0  0 ]
+        (%i2) jacobi(A,b,x_0,3,20);
+	#+END_EXAMPLE
+
+    La función /jacobi/ se encuentra en el paquete
+    [[https://github.com/wilsoneliseo/maxima/blob/master/jacobi.mac][jacobi.mac]]. Recuerde cargar con ~load~ antes de utilizar.
