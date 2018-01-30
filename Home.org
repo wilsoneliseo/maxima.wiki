@@ -1,4 +1,7 @@
-* Contenido de este repositorio
+#+TITLE:     Contenido de este repositorio
+#+AUTHOR:    Wilson S. Tubin
+#+EMAIL:     soyw@protonmail.com
+
 Contiene varios paquetes con funciones para [[http://maxima.sourceforge.net/index.html][Maxima]]
 
 * Paquetes
@@ -17,20 +20,17 @@ mostrando una tabla de resultados.
 Los paquetes matemáticos son:
 
 - biseccion.mac
-- muller.mac
-- difnewton.mac
-- posicionfalsa.mac
-- secante.mac
-- jacobi.mac
-- puntofijo.mac
-- secante.mac
-- muller.mac
-- steffensen.mac
-- neville.mac
-- gseidel.mac
 - newton.mac
+- secante.mac
+- posicionfalsa.mac
+- puntofijo.mac
+- steffensen.mac
 - polagrange.mac
 - polagrangetel.mac
+- neville.mac
+- difnewton.mac
+- jacobi.mac
+- gseidel.mac
 
 Esto dos para realizar regresiones lineales, la diferencia es que el
 primero es para computadora y el segundo para dispositivo android.
