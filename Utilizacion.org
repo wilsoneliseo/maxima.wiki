@@ -1,0 +1,111 @@
+* Como utilizar la funciones de este repositorio en Maxima
+** La funcion ~load~
+La funcion ~load~ carga codigo Maxima contenido en un archivo con la
+extension ~.mac~. Por ejemplo, supongamos que tenemos un archivo con
+codigo Maxima llamada /funcion.mac/. Ejecute para cargar:
+
+#+BEGIN_EXAMPLE
+load(funcion);
+#+END_EXAMPLE
+
+Luego ya tendriamos, las funciones o instrucciones, a nuestra
+disposicion para utilizarlos en Maxima para el proposito que fueron
+programados.
+
+** La variable ~file_search_maxima~
+En maxima existen una variables que especifican listas de carpetas en
+las que buscan archivos ~.mac~ las funciones ~load~, ~demo~ y algunas
+otra funciones de Maxima.
+
+Usted puede modificar estas variables ya sea /remplazando/ valores
+predeterminados, o bien, /añadiendo/ carpetas adicionales a la
+variable. Ejemplos de estas variable son:
+
+- file_search_maxima
+- file_search_lisp
+- file_search_demo
+- file_search_usage
+
+El que utilizaremos sera ~file_search_maxima~ y /añadiremos/ una
+carpeta (por ejemplo /mi_carpeta/) a este variable.
+
+** Carpetas de busqueda
+Debemos conocer en donde Maxima busca, al iniciar.
+
+Se puede hacer colocando en Maxima:
+#+BEGIN_EXAMPLE
+file_search_maxima;
+#+END_EXAMPLE
+
+Esto mostrar varias carpetas de busqueda. Escojemos alguna para colocar
+en éste el archivo ~maxima-init.mac~
+
+** Archivo ~maxima-init.mac~
+Este archivo es *cargado automaticamente* por Maxima cuando se encuentra
+en alguna carpeta de busqueda.
+
+Colocaremos dentro de ~maxima-init.mac~ la instruccion para añadir una
+carpeta de nuestra eleccion (/mi_carpeta/) a la variable
+~file_search_maxima~. 
+
+De esta forma /mi_carpeta/ estará añadida a la variable ~file_search_maxima~.
+
+Ahora solo falta colocar en /mi_carpeta/, los archivos ~.mac~ que
+querámos y luego facilmente cargar con ~load~.
+
+
+*** Ejemplo de contenido de ~maxima-init.mac en computadora linux
+
+La instruccion en cuestion es:
+
+#+BEGIN_EXAMPLE
+file_search_maxima:append(file_search_maxima,["/home/wegt/Documents/mi_carpeta/###.mac"])$
+#+END_EXAMPLE
+
+De la instruccion anterior tenemos que /mi_carpeta/ (el que queremos
+añadir a la variable) se encuentra en los "Documents" del usuario
+"wegt".
+
+Ahora bien este ~maxima-init.mac~ puede ser colocado en
+~/home/wegt/.maxima~ que es una /carpeta de busqueda/ encontrada
+previamente como se ha indicado anteriormente.
+
+*** Ejemplo de contenido de ~maxima-init.mac en dispositivo android
+
+La instruccion en cuestion es:
+
+#+BEGIN_EXAMPLE
+file_search_maxima:append(file_search_maxima,["/storage/3067-F15A/mi_carpeta/###.mac"])$
+#+END_EXAMPLE
+
+De la instruccion anterior tenemos que /mi_carpeta/ (el que queremos
+añadir a la variable) se encuentra en una memoria externa SD que es
+identificada por el numero 3067-F15A.
+
+Ahora bien este ~maxima-init.mac~ pude ser colocado en
+~/sdcard/Download~ que es una /carpeta de busqueda/ encontrada
+previamente como se ha indicado anteriormente.
+
+** Usando el codigo
+Solo queda utilizar el codigo. Por ejemplo si queremos generar tablas
+de verdad de una funcion booleana (maximo de tres variables)
+necesitamos el codigo de ~boole.mac~
+
+Colocamos ~boole.mac~ en /mi_carpeta/ y cargamos en Maxima con 
+
+#+BEGIN_EXAMPLE
+load(boole);
+#+END_EXAMPLE
+
+Listo. Podemos utilizar la funcion boole (definido en ~boole.mac~) que
+recibe los parametros
+1. Numero de variables de la funcion.
+2. la funcion boolena en si.
+
+Otro ejemplo si quisieramos realizar el procedimiento del metodo
+Simplex en Programacion Lineal de la materia Investigacion de
+Operaciones, colocamos ~prog_lineal.mac~ en /mi_carpeta/ y cargamos
+
+#+BEGIN_EXAMPLE
+load(prog_lineal);
+#+END_EXAMPLE
