@@ -1,0 +1,2 @@
+* Contenido de este repositorio
+Contiene varios archivos con funciones para [[http://maxima.sourceforge.net/index.html][Maxima]]
