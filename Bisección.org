@@ -1,4 +1,7 @@
-* Método de bisección.
+#+TITLE:     Método de biseccion.
+#+AUTHOR:    Wilson S. Tubin
+#+EMAIL:     soyw@protonmail.com
+* Método de biseccion.
 Busca la solucion de ~f(x)=0~ donde ~f~ es continua en el intervalo
 ~[a,b]~ y donde ~f(a)~ y ~f(b)~ tienen signos opuestos
 
@@ -34,6 +37,7 @@ Busca la solucion de ~f(x)=0~ donde ~f~ es continua en el intervalo
         [                                                                         ]
         [ 6  1.3594  1.375  1.3672  - 0.0964  0.162   0.0324   - 0.00312  0.00781 ]
 	#+END_EXAMPLE
-    por lo tanto la solución es ~p=1.3672~. El código para /maxima/
-    para la función /biseccion/, utilizada en este ejemplo es: (recuerde guardar
-   el codigo en una archivo con la extensión /mac/ y cargarlo con /load/).
+    por lo tanto la solución es ~p=1.3672~.
+
+    La funcion /biseccion/ se encuentra en el paquete
+   [[https://github.com/wilsoneliseo/maxima/blob/master/biseccion.mac][biseccion.mac]]. Recuerde cargar con ~load~ antes de utilizar.
