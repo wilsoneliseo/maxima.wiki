@@ -1,4 +1,4 @@
-#+TITLE:     Metodo de Muller
+#+TITLE:     Método de Muller
 #+AUTHOR:    Wilson S. Tubin
 #+EMAIL:     soyw@protonmail.com
 
