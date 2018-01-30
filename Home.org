@@ -1,18 +1,3 @@
-#+TITLE:     Contenido de este repositorio
-#+AUTHOR:    Wilson S. Tubin
-#+EMAIL:     soyw@protonmail.com
-
-Contiene varios paquetes con funciones para [[http://maxima.sourceforge.net/index.html][Maxima]]
-
-* Paquetes
-Los paquetes en Maxima consisten en archivos terminados en ~.mac~,
-~mac~, ~mc~, ~demo~, ~dem~ y otros. Contienen código fuente de
-Maxima. Estos paquetes se cargan con la funcion ~load~.
-
-Este repositorio contiene paquetes mayormente para métodos
-numéricos. 
-
-Los algoritmos han sido extraidos de [[https://www.amazon.com/Numerical-Analysis-Richard-L-Burden/dp/0538733519/ref%3Dpd_lpo_sbs_14_img_0/130-8412694-8766005?_encoding%3DUTF8&psc%3D1&refRID%3D4W546GVT1Z0X0CW72BCG][Numerical Analisis]]. 
 
 El fin de los paquetes es mostrar el procedimiento de los métodos
 mostrando una tabla de resultados.
